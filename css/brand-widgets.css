@@ -13,11 +13,15 @@ body{font:400 14px/1.5 Sora,system-ui,sans-serif;display:flex}
 input::placeholder{color:inherit;opacity:.75}
 input:focus{outline:0}.name:focus-visible{border-bottom:2px solid}
 .saved{font-size:12px;margin-top:6px;color:var(--ink)}.saved:empty{display:none}
-.weather{display:grid;grid-template-columns:1fr 1.35fr;gap:8px 14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--lilac)}
+.weather{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--lilac)}
 .weather[hidden]{display:none}
 .weather svg{width:36px;height:36px;vertical-align:middle;margin-right:8px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .weather .temp{font:500 32px/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;vertical-align:middle}
 .weather p{margin:4px 0 0;font-size:13px}.weather a{grid-column:1/-1;color:var(--ink);font-size:12px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding-left:14px;border-left:1px solid var(--lilac);text-align:left}dt{font-weight:600;color:var(--ink)}dd{margin:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding-left:14px;border-left:1px solid var(--lilac);text-align:left}dt{font-weight:600;color:var(--ink)}dd{margin:0;white-space:nowrap}
 
 :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+/* side by side, chosen by js/fit.js in wide, short boxes */
+.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-content:center;align-items:center;padding:20px 28px}
+.wide>*{grid-column:1}.wide>.weather:not([hidden]){grid-column:2;grid-row:1/span 4;margin:0;padding:0 0 0 28px;border-top:0;border-left:1px solid var(--lilac)}
+.wide:has(.weather[hidden]){grid-template-columns:1fr}
