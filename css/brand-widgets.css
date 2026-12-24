@@ -1,0 +1,23 @@
+/* Listening Stories Untold look, for the personal dashboard widgets */
+:root{--violet:#352D5E;--lilac:#D4C8EB;--black:#1A1A1A;--white:#FCFCFC;--pale:#F1EDF9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:transparent}
+body{font:400 14px/1.5 Sora,system-ui,sans-serif;display:flex}
+.card{width:100%;min-height:100%;height:max-content;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px 18px;border-radius:24px;background:var(--pale);color:var(--black);--ink:var(--violet);--text:var(--black);--field:rgba(212,200,235,.6)}
+.serif,.big{font-family:"Playfair Display",Georgia,serif}
+.serif{font-style:italic;font-size:20px;line-height:1.35;color:var(--ink)}
+.big{font-size:46px;line-height:1.15;font-weight:500;margin:4px 0;font-variant-numeric:lining-nums}
+.small{font-size:13px}
+.name{field-sizing:content;font:inherit;color:inherit;border:0;border-bottom:1px dashed transparent;border-radius:0;background:none;padding:0;max-width:60%}
+.name:hover{border-bottom-color:currentColor}
+input::placeholder{color:inherit;opacity:.75}
+input:focus{outline:0}.name:focus-visible{border-bottom:2px solid}
+.saved{font-size:12px;margin-top:6px;color:var(--ink)}.saved:empty{display:none}
+.weather{display:grid;grid-template-columns:1fr 1.35fr;gap:8px 14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--lilac)}
+.weather[hidden]{display:none}
+.weather svg{width:36px;height:36px;vertical-align:middle;margin-right:8px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.weather .temp{font:500 32px/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;vertical-align:middle}
+.weather p{margin:4px 0 0;font-size:13px}.weather a{grid-column:1/-1;color:var(--ink);font-size:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding-left:14px;border-left:1px solid var(--lilac);text-align:left}dt{font-weight:600;color:var(--ink)}dd{margin:0}
+
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}

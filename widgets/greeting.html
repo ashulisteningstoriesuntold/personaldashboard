@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Greeting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Sora:wght@400;600&display=swap"><link rel="stylesheet" href="../css/brand-widgets.css">
+</head>
+<body><main class="card">
+<div class="serif"><span id="hello"></span>, <input class="name" id="name" placeholder="your name" maxlength="24" aria-label="Your name"></div>
+<div class="big" id="time"></div>
+<div class="small" id="date"></div>
+<section class="weather" id="weather" aria-label="Weather in Melbourne" hidden><div><svg viewBox="0 0 40 40" aria-hidden="true" id="wicon"></svg><span class="temp" id="wtemp"></span><p id="wsay"></p></div><dl id="wlines"></dl><a href="https://open-meteo.com/" target="_blank" rel="noopener">Melbourne weather by Open-Meteo</a></section>
+<div class="saved" id="saved" role="status"></div>
+</main>
+<script type="module">
+import { $, param, remember } from '../js/brand-widgets.js';
+import { startWeather } from '../js/weather.js';
+const pad = n => String(n).padStart(2, '0');
+const name = $('name');
+const fit = () => {
+  if (CSS.supports('field-sizing', 'content')) return;
+  name.style.width = Math.max(3, (name.value || name.placeholder).length + 0.5) + 'ch'; };
+remember(name, () => 'lsu-name', param('name').slice(0, 24));
+name.addEventListener('input', fit); fit();
+function tick() {
+  const n = new Date(), h = n.getHours();
+  $('hello').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  $('time').textContent = `${h % 12 || 12}:${pad(n.getMinutes())} ${h < 12 ? 'am' : 'pm'}`;
+  $('date').textContent = n.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+tick(); setInterval(tick, 5000);
+startWeather();
+</script></body>
+</html>
