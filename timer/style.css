@@ -15,6 +15,7 @@
   --u: clamp(0.7px, min(100vw / 340, 100vh / 480), 1.700px);
 }
 
+html { background: transparent; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -51,6 +52,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
+  border-radius: calc(44 * var(--u));
   background: url('images/leopard-soft.png') center / calc(480 * var(--u));
 }
 
