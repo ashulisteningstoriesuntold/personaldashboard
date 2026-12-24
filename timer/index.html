@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Pinyon+Script&family=Montserrat:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="focus">
+<main class="card">
+  <div class="controls-side">
+    <div class="modes" role="group" aria-label="Choose a block">
+      <button type="button" data-set-mode="focus">Deep work</button>
+      <button type="button" data-set-mode="short">Breather</button>
+      <button type="button" data-set-mode="long">Cat nap</button>
+    </div>
+
+    <h1 class="title"><span class="serif" id="title-serif">Deep Work</span> <span class="script" id="title-script">block</span></h1>
+
+    <div class="clock-row">
+      <button type="button" class="step" id="less" aria-label="Less time">−</button>
+      <button type="button" class="clock" id="clock" title="Click to type the minutes"></button>
+      <input class="clock" id="edit" type="text" inputmode="numeric" maxlength="3" aria-label="Minutes for this block" hidden>
+      <button type="button" class="step" id="more" aria-label="More time">+</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="reset">Reset</button>
+      <button type="button" class="primary" id="start">Start</button>
+      <button type="button" id="skip">Skip</button>
+    </div>
+  </div>
+
+  <div class="cat-side">
+    <div class="today" id="today">
+      <span class="script" aria-hidden="true">today’s</span>
+      <span class="sparkles" id="sparkles" aria-hidden="true"></span>
+      <span class="sr-only" id="count"></span>
+      <button type="button" class="bell" id="sound" aria-label="Chime at the end">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C8.500 3 6.500 5.500 6.500 9C6.500 14 4.500 15 4.500 17H19.500C19.500 15 17.500 14 17.500 9C17.500 5.500 15.500 3 12 3ZM10 20H14"/><path class="slash" d="M4 4L20 21"/></svg>
+      </button>
+    </div>
+
+    <div class="cat-box" aria-hidden="true">
+      <svg class="cat" id="cat" viewBox="34 0 332 230">
+        <path d="M60 230C50 150 62 100 78 14C82 4 92 4 100 12L158 66C186 60 214 60 242 66L300 12C308 4 318 4 322 14C338 100 350 150 340 230Z" fill="#C3AEEE"/>
+        <path d="M92 44L134 78C112 88 98 102 88 120ZM308 44L266 78C288 88 302 102 312 120Z" fill="#E9DDF8"/>
+        <path d="M200 66L200 104M176 68L180 98M224 68L220 98" stroke="#62439A" stroke-width="9" stroke-linecap="round"/>
+        <g class="eyes-open">
+          <ellipse cx="146" cy="146" rx="25" ry="27" fill="#C9E5F8"/>
+          <ellipse cx="254" cy="146" rx="25" ry="27" fill="#C9E5F8"/>
+          <g class="pupil" data-x="146">
+            <ellipse cx="146" cy="146" rx="10" ry="17" fill="#1F1236"/>
+            <circle cx="150" cy="139" r="4" fill="#FFFFFF"/>
+          </g>
+          <g class="pupil" data-x="254">
+            <ellipse cx="254" cy="146" rx="10" ry="17" fill="#1F1236"/>
+            <circle cx="258" cy="139" r="4" fill="#FFFFFF"/>
+          </g>
+        </g>
+        <path class="eyes-closed" d="M122 146C130 162 162 162 170 146M230 146C238 162 270 162 278 146" fill="none" stroke="#1F1236" stroke-width="7" stroke-linecap="round"/>
+        <path d="M188 178H212L200 191Z" fill="#62439A"/>
+        <path d="M200 191C198 206 180 208 174 198M200 191C202 206 220 208 226 198M40 170L104 178M36 200L104 194M360 170L296 178M364 200L296 194" fill="none" stroke="#62439A" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="snores"><span>z</span><span>z</span><span>z</span></div>
+    </div>
+  </div>
+  <p class="sr-only" id="announce" role="status"></p>
+</main>
+<svg class="yarn" aria-hidden="true" id="yarn" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22"/>
+    <path d="M6 17C18 10 32 12 43 21M3 26C16 18 31 20 43 31M8 38C16 27 29 27 38 39M17 4C10 16 12 32 21 45M29 3C22 14 24 32 33 43"/>
+  </svg>
+<script src="timer.js"></script>
+</body>
+</html>
