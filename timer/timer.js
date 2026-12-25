@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'deep-work-timer';
-  const ROUND = 4; // deep work blocks before a long break
+  const MOST = 5; // most sparkles you can choose for a day
   const MAX = 240; // longest block, in minutes
   const MINUTE = 60000;
   const MODES = {
@@ -20,12 +20,14 @@
     endAt: null,        // clock time it finishes at while running
     day: '',
     done: 0,            // deep work blocks finished today
+    goal: 3,            // sparkles chosen for the day
     sound: true,
   };
 
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (saved && MODES[saved.mode]) Object.assign(state, saved);
+    if (!(state.goal >= 1 && state.goal <= MOST)) state.goal = 3;
   } catch { /* nothing saved, or storage is blocked */ }
 
   function save() {
@@ -57,8 +59,10 @@
     checkDay();
     const wasFocus = state.mode === 'focus';
     if (wasFocus) state.done += 1;
-    setMode(!wasFocus ? 'focus' : state.done % ROUND === 0 ? 'long' : 'short');
-    $('announce').textContent = wasFocus ? 'Deep work block done. Time for a break.' : 'Break over. Ready for deep work?';
+    const lastOne = state.done === state.goal; // all the day's sparkles lit earns the cat nap
+    setMode(!wasFocus ? 'focus' : lastOne ? 'long' : 'short');
+    $('announce').textContent = !wasFocus ? 'Break over. Ready for deep work?'
+      : lastOne ? 'That is all your deep work for today. Time for a cat nap.' : 'Deep work block done. Time for a break.';
     if (!quietly && state.sound) chime();
   }
 
@@ -154,7 +158,7 @@
     // Sit just below and beside the cursor, so buttons stay readable.
     if (cursor) return { x: cursor.x + radius * 1.1, y: cursor.y + radius * 1.2, radius };
     const cat = $('cat').getBoundingClientRect();
-    return { x: cat.left + cat.width / 2, y: cat.top + cat.width * (64 / 332) - radius, radius };
+    return { x: cat.left + cat.width / 2, y: cat.top + cat.width * ((state.mode === 'short' ? 53 : 64) / 332) - radius, radius };
   }
 
   function drawYarn(radius) {
@@ -194,7 +198,7 @@
 
   // ---------- Drawing ----------
   const SPARKLE = '<svg viewBox="0 0 24 24"><path d="M12 0C12.8 8 16 11.2 24 12C16 12.8 12.8 16 12 24C11.2 16 8 12.8 0 12C8 11.2 11.2 8 12 0Z"/></svg>';
-  $('sparkles').innerHTML = SPARKLE.repeat(ROUND);
+  $('picker').innerHTML = Array.from({ length: MOST }, (_, i) => `<button type="button" aria-label="${i + 1}">${SPARKLE}</button>`).join('');
   let shown = '';
 
   function renderTime() {
@@ -225,15 +229,25 @@
       b.setAttribute('aria-pressed', String(b.dataset.setMode === state.mode));
     });
 
-    // Keep a finished round lit up through its long break.
-    const inRound = state.done % ROUND;
-    const lit = inRound === 0 && state.done > 0 && state.mode === 'long' ? ROUND : inRound;
-    [...$('sparkles').children].forEach((el, i) => el.classList.toggle('on', i < lit));
-    const count = `${state.done || 'No'} deep work ${state.done === 1 ? 'block' : 'blocks'} done today`;
+    document.body.toggleAttribute('data-running', running());
+
+    if ($('sparkles').children.length !== state.goal) {
+      $('sparkles').innerHTML = SPARKLE.repeat(state.goal);
+      $('sparkles').style.setProperty('--size', Math.min(20, 88 / state.goal - 3));
+    }
+    [...$('sparkles').children].forEach((el, i) => el.classList.toggle('on', i < state.done));
+    [...$('picker').children].forEach((el, i) => {
+      el.classList.toggle('on', i < state.goal);
+      el.setAttribute('aria-pressed', String(i + 1 === state.goal));
+    });
+    $('today-word').textContent = state.done >= state.goal ? 'all done' : 'today’s';
+    const count = `${state.done} of ${state.goal} deep work ${state.goal === 1 ? 'block' : 'blocks'} done today`;
     $('count').textContent = count;
-    $('today').title = count;
+    $('sparkles').title = `${count}. Tap to choose how many`;
+    $('sparkles').setAttribute('aria-label', $('sparkles').title);
     shown = '';
     renderTime();
+    if (ball) chase(); // her head sits lower when she meditates
   }
 
   // ---------- Wiring ----------
@@ -246,6 +260,17 @@
   $('less').addEventListener('click', () => nudge(-1));
   $('more').addEventListener('click', () => nudge(1));
   $('sound').addEventListener('click', () => { state.sound = !state.sound; save(); render(); });
+
+  function pick(open) {
+    $('picker').hidden = !open;
+    $('sparkles').hidden = $('today-word').hidden = open;
+    (open ? $('picker').children[state.goal - 1] : $('sparkles')).focus();
+  }
+  $('sparkles').addEventListener('click', () => pick(true));
+  [...$('picker').children].forEach((b, i) => {
+    b.addEventListener('click', () => { state.goal = i + 1; save(); render(); pick(false); });
+  });
+  $('picker').addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(false); });
 
   $('clock').addEventListener('click', openEdit);
   $('edit').addEventListener('input', () => { $('edit').value = $('edit').value.replace(/\D/g, ''); });

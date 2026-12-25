@@ -126,9 +126,16 @@ input.clock { padding: 0; border: 0; background: var(--pill); text-align: center
 
 .today { display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); padding-top: calc(12 * var(--u)); }
 .today .script { font: 400 calc(25 * var(--u))/1 var(--script); color: var(--fancy); }
-.sparkles { display: flex; gap: calc(3 * var(--u)); }
-.sparkles svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: var(--spark-off); transition: fill .4s, transform .4s; }
+.sparkles, .picker { display: flex; gap: calc(3 * var(--u)); }
+.sparkles { padding: calc(4 * var(--u)); border-radius: 99px; }
+.sparkles:hover { background: var(--pill); }
+.sparkles svg { width: calc(var(--size, 20) * var(--u)); height: calc(var(--size, 20) * var(--u)); fill: var(--spark-off); transition: fill .4s, transform .4s; }
 .sparkles svg.on { fill: var(--spark-on); transform: scale(1.15); }
+/* Tap the sparkles to choose how many you want for the day */
+.picker button { width: calc(28 * var(--u)); height: calc(28 * var(--u)); padding: calc(4 * var(--u)); border-radius: 50%; }
+.picker svg { display: block; width: 100%; height: 100%; fill: var(--spark-off); }
+.picker button.on svg, .picker:hover button svg { fill: var(--spark-on); }
+.picker button:hover ~ button svg { fill: var(--spark-off); }
 .bell { width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: calc(4 * var(--u)); border-radius: 50%; }
 .bell:hover { background: var(--pill); }
 .bell svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -144,12 +151,24 @@ input.clock { padding: 0; border: 0; background: var(--pill); text-align: center
 .eyes-open { transform-origin: 200px 146px; animation: blink 5s infinite; }
 @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.500% { transform: scaleY(0.06); } }
 .eyes-closed { display: none; }
+/* Glasses on for deep work, and her eyes narrow once the block is running */
+.lids { transform: translateY(-40px); transition: transform .5s; }
+body[data-running] .lids { transform: translateY(-11px); }
+body:not([data-mode="focus"]) .glasses { display: none; }
 /* Asleep on breaks, but she peeks if you touch her */
 body:not([data-mode="focus"]) .cat:not(:hover) .eyes-closed { display: inline; }
 body:not([data-mode="focus"]) .cat:not(:hover) .eyes-open { display: none; }
 
+/* Breather: she meditates, and her glow grows and shrinks at a calm breathing pace */
+.zen { display: none; }
+body[data-mode="short"] .zen { display: inline; }
+body[data-mode="short"] .big-cat { display: none; }
+.cat { overflow: visible; }
+.aura { transform-origin: 200px 128px; animation: breathe 9s infinite ease-in-out; }
+@keyframes breathe { 0%, 100% { transform: scale(0.82); } 45%, 55% { transform: scale(1.04); } }
+
 .snores { display: none; position: absolute; left: 104%; top: 40%; color: var(--violet); font: 400 calc(26 * var(--u))/1 var(--serif); }
-body:not([data-mode="focus"]) .snores { display: block; }
+body[data-mode="long"] .snores { display: block; }
 .snores span { position: absolute; opacity: 0; animation: snore 4s infinite ease-out; }
 .snores span:nth-child(2) { animation-delay: 1.300s; }
 .snores span:nth-child(3) { animation-delay: 2.600s; }
