@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Meal planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Sora:wght@300;400;500;600&display=swap">
+<style>
+:root{--base:#f5f0fb;--g1:#d4c8eb;--g2:#fbf3f1;--g3:#c3b5df;--ink:#1f1a2b;--muted:#5b5270;--accent:#4b3f86;--on:#fff;--card:rgba(255,255,255,.62);--solid:#fdfbff;--line:rgba(53,45,94,.14);--track:rgba(53,45,94,.12);--d1:#352d5e;--d2:#8b7398;--shadow:0 18px 50px -24px rgba(53,45,94,.38);
+--serif:'Playfair Display',Georgia,serif;--sans:'Sora',system-ui,sans-serif;--r:24px}
+*{box-sizing:border-box;font-variant-numeric:lining-nums!important}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,66px);line-height:1.04}h2{font-size:clamp(26px,2.6vw,36px);line-height:1.15}h3{font-size:21px;line-height:1.25}
+h1 i,h2 i,h3 i{color:var(--accent);font-style:italic}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.muted{color:var(--muted)}.sm{font-size:13px}.num{font-variant-numeric:lining-nums tabular-nums!important}.grow{flex:1;min-width:0}.right{text-align:right}
+.row{display:flex;align-items:center;gap:12px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}
+.stack>*+*{margin-top:14px}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.saved{font-size:12px;color:var(--muted);line-height:1.4}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.section{margin-top:52px}.section>.head{margin-bottom:20px}
+.card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:24px;background:var(--accent);color:var(--on);font-weight:500;font-size:14px;text-align:center}
+.btn.q{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.danger{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.45;cursor:default}
+.link{min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.link:hover{color:var(--ink)}
+.icb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}.icb:hover{background:var(--track);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:6px 16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px}.chip.on{background:var(--accent);color:var(--on);box-shadow:none}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{width:100%;min-height:46px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--solid);font-size:16px;color:var(--ink);appearance:none;-webkit-appearance:none}
+textarea{resize:vertical;line-height:1.55}::placeholder{color:var(--muted);opacity:.85}
+label.f{display:block;font-size:13px;color:var(--muted)}label.f>*{margin-top:5px;display:block}
+.tick{width:44px;height:44px;flex:none;display:grid;place-items:center;margin:-6px 0}.tick::before{content:'';width:21px;height:21px;border-radius:50%;border:1.5px solid var(--muted);transition:.2s}.tick.on::before{background:var(--accent);border-color:var(--accent)}
+.tick svg{display:none}.tick.on svg{display:block;position:absolute;width:13px;height:13px;stroke:var(--on);stroke-width:2.4}
+.tick{position:relative}.done .t{opacity:.55;text-decoration:line-through;text-decoration-thickness:1px}
+.item{display:flex;align-items:center;gap:4px;min-height:50px;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item .t{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.empty{color:var(--muted);padding:10px 0}
+.lbl{font-size:13px;color:var(--muted);margin-bottom:4px}
+.over-drop{outline:2px solid var(--accent)!important;outline-offset:-2px;background:color-mix(in srgb,var(--accent) 14%,var(--card))!important}
+.ghost{position:fixed!important;z-index:200;pointer-events:none;margin:0;opacity:.94;transform:rotate(1.6deg) scale(1.03);box-shadow:0 24px 50px -16px rgba(20,12,40,.5);left:0;top:0}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.plates{display:flex;flex-wrap:wrap;gap:10px 18px}.plate{width:112px;text-align:center;font-size:13px;line-height:1.3;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:6px;border-radius:20px;touch-action:manipulation}.plate svg.food{width:92px;height:92px;display:block;margin:0 auto 7px;filter:drop-shadow(0 9px 12px rgba(50,35,80,.2));transition:transform .25s}.plate:hover svg.food{transform:translateY(-3px)}.plate.on{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.plate .new{width:92px;height:92px;border-radius:50%;border:1.5px dashed var(--muted);display:grid;place-items:center;margin:0 auto 7px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.hint{background:var(--accent);color:var(--on);border-radius:24px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:8px;margin:14px 0;position:sticky;top:12px;z-index:6;flex-wrap:wrap}.hint button{min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:3px}
+.mgrid{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:8px}.mgrid .dl{text-align:center;font-size:12.5px;color:var(--muted)}.mgrid .dl b{display:block;font:400 23px/1.15 var(--serif);color:var(--ink)}.mgrid .dl.now b{color:var(--accent);font-style:italic}.mgrid .sl{font-size:12.5px;color:var(--muted);display:flex;align-items:center}
+.slot{background:var(--card);border-radius:18px;min-height:104px;padding:8px 5px;font-size:12.5px;line-height:1.25;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;width:100%;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.slot svg.food{width:50px;height:50px}.slot.none{color:var(--muted);background:none;box-shadow:inset 0 0 0 1px var(--line)}.slot:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.shop{columns:2;column-gap:40px}.shop .item{break-inside:avoid}
+.pre{max-height:210px;overflow-y:auto}
+.veil{position:fixed;inset:0;background:rgba(24,16,42,.42);z-index:100;display:grid;place-items:center;padding:24px;animation:fade .2s}.sheet{background:var(--solid);color:var(--ink);border-radius:30px;padding:28px;width:min(540px,100%);max-height:min(86vh,860px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 40px 90px -30px rgba(20,12,40,.6);animation:up .28s cubic-bezier(.2,.8,.2,1)}.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}.sheet .foot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+.sheet input,.sheet select,.sheet textarea{background:color-mix(in srgb,var(--track) 45%,var(--solid))}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;border-bottom:1px solid var(--line);font-size:16px}.opt:last-child{border:0}.opt small{color:var(--muted);font-size:13px}
+.pv{border-radius:18px;background:var(--track);padding:14px 18px;min-height:72px;margin:14px 0}.pv b{font:400 21px/1.3 var(--serif);display:block;overflow-wrap:anywhere}
+#toasts{position:fixed;left:0;right:0;bottom:26px;z-index:150;display:flex;justify-content:center;pointer-events:none;padding:0 16px}.toast{pointer-events:auto;background:var(--ink);color:var(--base);border-radius:28px;padding:5px 8px 5px 22px;min-height:52px;display:flex;align-items:center;gap:8px;font-size:14px;max-width:100%;box-shadow:0 20px 44px -16px rgba(20,12,40,.6);animation:up .25s}.toast button{min-height:44px;padding:0 16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+/* the widget itself */
+html{background:transparent;color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 15px/1.55 var(--sans);color:var(--ink);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+:root{--muted:#4b4360}
+.bg{position:fixed;inset:0;z-index:-1;border-radius:24px;background:radial-gradient(70vw 70vh at 5% 0%,var(--g1),transparent 70%),radial-gradient(60vw 70vh at 100% 30%,var(--g2),transparent 72%),radial-gradient(80vw 60vh at 60% 110%,var(--g3),transparent 70%),var(--base)}
+#view:focus{outline:0}
+.page{padding:26px clamp(18px,3vw,36px) 28px;max-width:1300px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,52px)}
+.head{margin-bottom:20px}.section{margin-top:36px}
+.plate{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.end{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-top:18px}
+#toasts{bottom:18px}
+@media(max-width:820px){
+.mgrid{grid-template-columns:38px repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:6px}.mgrid .sl{justify-content:center}.mgrid .dl{align-self:center;font-size:11.5px}.slot{min-height:82px;font-size:12px;border-radius:15px}.slot svg.food{width:38px;height:38px}
+.shop{columns:1}.card{padding:20px}
+.veil{place-items:end center;padding:0}.sheet{border-radius:28px 28px 0 0;padding:24px 20px;max-height:92vh;width:100%}
+}
+@media(max-width:560px){.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.plate{width:auto}.plate svg.food,.plate .new{width:76px;height:76px}.tools .btn{flex:1 1 45%;padding:8px 10px;font-size:13.5px}}
+#sheets:not(:empty)~#toasts{bottom:auto;top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main id="view" tabindex="-1"></main>
+<div id="sheets"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script>
+/* Saving: everything stays in this browser. Nothing is sent anywhere. */
+const Store = (() => {
+  const KEY = 'meal-planner', KINDS = ['recipe', 'meal', 'shop', 'shopx'], data = {}, status = { saved: 0, ok: true };
+  let log = null, timer = 0;
+  const read = () => { let j = null; try { j = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} KINDS.forEach(k => data[k] = (j && j.data && j.data[k]) || {}); status.saved = j ? j.saved : 0; return !!j; };
+  const write = () => { clearTimeout(timer); timer = 0; const at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify({ saved: at, data })); status.saved = at; status.ok = true; } catch (e) { status.ok = false; } paintSaved(); };
+  const raw = (kind, id, val) => { const k = kind + '/' + id; if (log && !(k in log)) log[k] = data[kind][id] === undefined ? null : JSON.stringify(data[kind][id]); if (val === null) delete data[kind][id]; else data[kind][id] = val; if (!timer) timer = setTimeout(write, 150); };
+  const put = (kind, id, val) => raw(kind, id, JSON.parse(JSON.stringify(val)));
+  const first = !read();
+  addEventListener('storage', e => { if (e.key === KEY && !timer) { read(); if (!document.querySelector('#sheets').firstChild) render(); } });
+  addEventListener('pagehide', () => timer && write());
+  return {
+    data, status, first, put, KINDS, uid: () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7), del: (k, id) => raw(k, id, null), patch: (k, id, p) => put(k, id, Object.assign({}, data[k][id], p)),
+    change(fn) { log = {}; try { fn(); } finally { var got = log; log = null; } return got; },
+    revert(old) { for (const k in old) { const i = k.indexOf('/'); raw(k.slice(0, i), k.slice(i + 1), old[k] === null ? null : JSON.parse(old[k])); } }
+  };
+})();
+const S = Store.data;
+
+/* Dates, reading a pasted plan, the shopping list */
+const pad2 = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => iso(new Date());
+const plus = (s, n) => { const d = day(s); d.setDate(d.getDate() + n); return iso(d); };
+const dow = s => (day(s).getDay() + 6) % 7; // Monday = 0
+const weekOf = s => plus(s, -dow(s));
+const between = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+const monthOf = s => s.slice(0, 7);
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], D3 = DAYS.map(d => d.slice(0, 3));
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const nice = (s, y) => { const d = day(s); return D3[dow(s)] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + (y ? ' ' + d.getFullYear() : ''); };
+const short = s => day(s).getDate() + ' ' + MONTHS[day(s).getMonth()].slice(0, 3);
+const niceTime = t => { if (!t) return ''; let [h, m] = t.split(':').map(Number); const p = h < 12 ? 'am' : 'pm'; h = h % 12 || 12; return h + (m ? ':' + pad2(m) : '') + ' ' + p; };
+const relDay = s => { const n = between(today(), s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : nice(s); };
+const all = kind => Object.entries(S[kind]).map(([id, v]) => Object.assign({ id }, v));
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const DAYRX = 'mon(?:day)?|tue(?:s(?:day)?)?|wed(?:s|nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?';
+const dayIx = w => ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].indexOf(w.slice(0, 3).toLowerCase());
+const SLOTS = [['b', 'Breakfast'], ['l', 'Lunch'], ['d', 'Dinner']];
+const mealKey = (d, s) => d + '-' + s, mealAt = (d, s) => { const m = S.meal[mealKey(d, s)]; return m && S.recipe[m.r] ? Object.assign({ id: m.r }, S.recipe[m.r]) : null; };
+const splitIng = s => s.split(/[,;]/).map(x => x.trim()).filter(Boolean);
+const same = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const findRecipe = name => { const n = same(name); return Object.keys(S.recipe).find(id => same(S.recipe[id].name) === n); };
+function recipeFor(name, ing) { let id = findRecipe(name); if (id) { if (ing && ing.length && !(S.recipe[id].ing || []).length) Store.patch('recipe', id, { ing }); return id; } id = Store.uid(); Store.put('recipe', id, { name: cap(name.trim()), ing: ing || [], o: Date.now() }); return id; }
+function parsePlan(text, wk) {
+  const out = []; let wide = false; const put = (d, s, cell) => { cell = cell.replace(/\*\*/g, '').trim(); if (!cell || /^[-–—.]+$/.test(cell)) return; const m = cell.match(/^(.*?)\s*\((.*)\)\s*$/); const name = (m ? m[1] : cell).replace(/^[-•*]\s*/, '').trim(); if (name) out.push({ d: plus(wk, d), s, name: cap(name), ing: m ? splitIng(m[2]) : [], wide }); };
+  const SL = 'breakfast|lunch|dinner|supper|tea', sl = w => ({ b: 'b', l: 'l' }[w[0].toLowerCase()] || 'd');
+  const DRX = new RegExp('^\\s*(?:[-•*]\\s*)?(every ?day|daily|weekdays|weekends?|' + DAYRX + ')\\b\\.?', 'i');
+  const daysOf = w => /every|daily/i.test(w) ? [0, 1, 2, 3, 4, 5, 6] : /weekday/i.test(w) ? [0, 1, 2, 3, 4] : /weekend/i.test(w) ? [5, 6] : [dayIx(w)];
+  const cells = line => { const a = []; let depth = 0, cur = ''; for (const ch of line) { if (ch === '(') depth++; if (ch === ')') depth = Math.max(0, depth - 1); if ((ch === '|' && !depth) || ch === '\t') { a.push(cur.trim()); cur = ''; } else cur += ch; } a.push(cur.trim()); return a; };
+  let head = null, colDays = null, open = null;
+  for (let line of text.split(/\r?\n/)) {
+    if (!line.trim() || /^[\s|:\-–]+$/.test(line)) continue;
+    let bare = line.trim(); if (/^\|.*\|$/.test(bare)) line = bare.slice(1, -1);
+    const c = cells(line), table = c.length > 1;
+    if (table && c.filter(x => DRX.test(x) && x.length < 12).length >= 2) { colDays = c.map(x => { const m = x.match(DRX); return m ? daysOf(m[1])[0] : -1; }); continue; }
+    if (table && c.filter(x => new RegExp('^(' + SL + ')$', 'i').test(x)).length >= 2) { head = c.map(x => new RegExp('^(' + SL + ')$', 'i').test(x) ? sl(x) : ''); continue; }
+    if (colDays && table) { const m = c[0].match(new RegExp('^(' + SL + ')', 'i')); if (m) { c.forEach((x, i) => { if (i && colDays[i] >= 0) put(colDays[i], sl(m[1]), x); }); continue; } }
+    const dm = c[0].match(DRX);
+    if (dm) {
+      const ds = daysOf(dm[1]); wide = ds.length > 1; let rest = c[0].slice(dm[0].length).trim();
+      const mm = rest.match(new RegExp('^(' + SL + ')\\s*[:\\-–]?\\s*(.*)$', 'i'));
+      if (mm) { if (mm[2]) ds.forEach(d => put(d, sl(mm[1]), mm[2])); open = ds; continue; }
+      rest = rest.replace(/^[^:|(]*?:\s*/, m => m.length < 24 ? '' : m).replace(/^[\-–]\s*/, '');
+      let row = c.slice(1); if (rest) row = [rest].concat(row);
+      if (!row.length) { open = ds; continue; }
+      const labelled = row.every(x => !x || new RegExp('^(' + SL + ')\\s*:', 'i').test(x));
+      ds.forEach(d => row.forEach((x, i) => { const l = x.match(new RegExp('^(' + SL + ')\\s*:\\s*(.*)$', 'i')); if (labelled && l) put(d, sl(l[1]), l[2]); else { const s = head ? head[c.length - row.length + i] : (SLOTS[i] || [])[0]; if (s) put(d, s, x); } }));
+      open = ds; continue;
+    }
+    const m2 = line.match(new RegExp('^\\s*(?:[-•*]\\s*)?(' + SL + ')\\s*[:\\-–]\\s*(.+)$', 'i')); if (m2 && open) open.forEach(d => put(d, sl(m2[1]), m2[2]));
+  }
+  const seen = {}; // a line for one day wins over an 'every day' line
+  out.forEach(x => { const o = seen[x.d + x.s]; if (o && x.wide && !o.wide) return; seen[x.d + x.s] = x; }); return Object.values(seen);
+}
+const UNIT = 'g|kg|ml|l|cups?|tbsp|tsp|cans?|tins?|packs?|slices?|cloves?|bunch(?:es)?';
+function shopping(wk) {
+  const map = {};
+  for (let i = 0; i < 7; i++) for (const [s] of SLOTS) { const r = mealAt(plus(wk, i), s); (r && r.ing || []).forEach(raw => { const m = raw.match(new RegExp('^(\\d+(?:[.,]\\d+)?)\\s*(' + UNIT + ')?\\s+(.+)$', 'i')); const name = (m ? m[3] : raw).trim(), unit = m && m[2] ? m[2].toLowerCase() : '', k = same(name) + '|' + unit; const e = map[k] = map[k] || { k, name: cap(name), unit, n: 0, q: !!m }; e.n += m ? +m[1].replace(',', '.') : 1; }); }
+  return Object.values(map).sort((a, b) => a.name.localeCompare(b.name)).map(e => Object.assign(e, { qty: e.q ? Math.round(e.n * 100) / 100 + (e.unit ? ' ' + e.unit : '') : e.n > 1 ? '× ' + e.n : '' }));
+}
+
+/* Drawings */
+const IC = {
+    plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', left: '<path d="m14.500 6-6 6 6 6"/>', right: '<path d="m9.500 6 6 6-6 6"/>', down: '<path d="m6 9.500 6 6 6-6"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>'
+};
+const ic = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || '') + '</svg>';
+const FOOD = {
+  omelette: '<path d="M26 56c0-15 14-24 27-22 14 2 23 11 21 23-2 11-14 14-26 14S26 68 26 56Z" fill="#f4cf62"/><path d="M30 58c10 7 32 7 42-2" stroke="#dca93e" stroke-width="3" fill="none"/><g fill="#6f9152"><circle cx="42" cy="46" r="2.500"/><circle cx="56" cy="43" r="2.500"/><circle cx="62" cy="53" r="2.300"/><circle cx="48" cy="54" r="2"/></g><path d="M60 32 74 28l4 12-13 5Z" fill="#d99f5e" stroke="#b77b3f" stroke-width="2"/>',
+  toast: '<path d="M27 42c-3-9 6-14 23-14s26 5 23 14l-3 26c0 3-2 4-5 4H35c-3 0-5-1-5-4Z" fill="#c98a4b"/><path d="M32 43c-2-7 5-10 18-10s20 3 18 10l-3 22c0 2-1 3-3 3H38c-2 0-3-1-3-3Z" fill="#fbf1da"/><g><circle cx="43" cy="46" r="4.500" fill="#d9584a"/><circle cx="56" cy="52" r="4.500" fill="#d9584a"/><path d="M46 60c4-4 8-3 10 0M52 42c3-2 7-1 8 2" stroke="#6f9152" stroke-width="3" fill="none" stroke-linecap="round"/></g>',
+  quesadilla: '<path d="M24 62 50 28l12 38c-12 6-28 5-38-4Z" fill="#e6b469"/><path d="M42 68 66 32l12 32c-9 7-25 9-36 4Z" fill="#edc27c"/><path d="M42 68c12 5 27 3 36-4" stroke="#f6e6a0" stroke-width="5" fill="none"/><g fill="#b9803c"><circle cx="62" cy="50" r="2"/><circle cx="67" cy="58" r="2"/><circle cx="56" cy="60" r="1.800"/><circle cx="46" cy="44" r="2"/></g><path d="M44 71c11 4 22 3 32-3" stroke="#d9584a" stroke-width="2.500" fill="none"/>',
+  chilla: '<circle cx="50" cy="50" r="24" fill="#e9bd4d"/><circle cx="50" cy="50" r="20" fill="#f1cf6c"/><g fill="#6f9152"><circle cx="42" cy="42" r="2.300"/><circle cx="57" cy="46" r="2.300"/><circle cx="47" cy="59" r="2.300"/><circle cx="61" cy="57" r="2"/></g><g fill="#c95f45"><circle cx="51" cy="38" r="2"/><circle cx="38" cy="53" r="2"/><circle cx="55" cy="55" r="2"/></g><circle cx="67" cy="66" r="8" fill="#fffaf0" stroke="#d8cbbb" stroke-width="1.500"/>',
+  paneer: '<path d="M25 57c4-16 16-24 27-23 13 1 22 10 24 21-4 13-15 17-26 17s-21-4-25-15Z" fill="#fdf6e8"/><g fill="#d9793f"><rect x="37" y="40" width="10" height="10" rx="2.500" transform="rotate(14 42 45)"/><rect x="53" y="44" width="10" height="10" rx="2.500" transform="rotate(-16 58 49)"/><rect x="44" y="55" width="10" height="10" rx="2.500"/></g><path d="M35 57c3-3 6-3 8 0M60 60c3-3 6-2 7 0M51 38c3-2 6-1 7 1" stroke="#6f9152" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#edc04a"><circle cx="50" cy="51" r="1.800"/><circle cx="34" cy="50" r="1.800"/><circle cx="66" cy="55" r="1.800"/></g>',
+  rice: '<path d="M26 58c3-16 14-25 25-25s21 9 23 25c-7 11-41 11-48 0Z" fill="#fdf8ee"/><g stroke="#ddd0ba" stroke-width="2" stroke-linecap="round"><path d="m40 46 3-2M52 42l3 1M46 54l3-1M59 52l3 2M36 57l3 1M54 60l3-1"/></g><path d="M58 37c5-4 9-3 11 0-3 3-7 4-11 0Z" fill="#6f9152"/>',
+  pasta: '<g fill="none" stroke="#eac26a" stroke-width="4.500" stroke-linecap="round"><path d="M28 55c2-16 38-22 44-3M31 63c8-20 32-20 38-1M36 45c10 20 24 20 31 1M40 38c-9 14 3 31 16 30M61 39c8 12 0 27-12 29"/></g><circle cx="50" cy="48" r="8" fill="#cf5342"/><path d="M50 42c1-5 7-6 9-4-1 4-5 6-9 4Z" fill="#6f9152"/>',
+  salad: '<g fill="#86a862"><ellipse cx="38" cy="45" rx="13" ry="9" transform="rotate(-28 38 45)"/><ellipse cx="60" cy="42" rx="14" ry="9" transform="rotate(26 60 42)"/><ellipse cx="50" cy="62" rx="16" ry="9"/></g><g fill="#6f9152"><ellipse cx="48" cy="50" rx="12" ry="7"/></g><g fill="#d9584a"><circle cx="40" cy="57" r="5"/><circle cx="64" cy="55" r="5"/><circle cx="51" cy="38" r="4.500"/></g><g fill="#fff6df"><circle cx="55" cy="52" r="3.500"/><circle cx="42" cy="47" r="3"/></g>',
+  curry: '<circle cx="50" cy="50" r="24" fill="#b45a30"/><circle cx="50" cy="50" r="21" fill="#d9813c"/><path d="M38 44c6-6 14 4 22-3M36 56c9 6 18-4 27 1" stroke="#fbe9cf" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 50c2-6 9-7 11-4-2 5-7 6-11 4Z" fill="#6f9152"/>',
+  porridge: '<circle cx="50" cy="50" r="24" fill="#cdb08a"/><circle cx="50" cy="50" r="21" fill="#f5e9d3"/><g fill="#5a4c8c"><circle cx="43" cy="44" r="4"/><circle cx="51" cy="41" r="4"/><circle cx="47" cy="50" r="4"/></g><g fill="#cf5342"><circle cx="59" cy="54" r="4.500"/><circle cx="54" cy="61" r="4"/></g>',
+  taco: '<path d="M24 62c0-18 11-30 26-30s26 12 26 30Z" fill="#e6b04f"/><path d="M27 47c5-9 8-5 11-9 4-5 9-1 12-4 4-3 8 1 11 5 3 3 8 2 11 9" stroke="#86a862" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#d9584a"><circle cx="40" cy="39" r="3.500"/><circle cx="58" cy="38" r="3.500"/></g><path d="M24 62c0-14 11-23 26-23s26 9 26 23Z" fill="#f0c36a"/>',
+  pizza: '<path d="M50 74 26 35c14-9 34-9 48 0Z" fill="#f2cf70"/><path d="M25 36c14-10 36-10 50 0" stroke="#c98a4b" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#d9584a"><circle cx="42" cy="44" r="4.500"/><circle cx="58" cy="45" r="4.500"/><circle cx="50" cy="58" r="4"/></g><path d="M49 48c2-3 5-3 6-1" stroke="#6f9152" stroke-width="3" stroke-linecap="round" fill="none"/>',
+  burger: '<path d="M29 46c0-12 10-17 21-17s21 5 21 17Z" fill="#cf9148"/><path d="M27 50c5 5 8-1 12 2s8-2 12 1 8-2 12 0 7 1 10-3" stroke="#86a862" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="29" y="54" width="42" height="7" rx="3.500" fill="#7c4a2e"/><path d="M29 64h42c0 7-4 9-8 9H37c-4 0-8-2-8-9Z" fill="#cf9148"/>',
+  bowl: '<path d="M27 50c0-13 10-20 23-20s23 7 23 20c0 14-10 22-23 22s-23-8-23-22Z" fill="#e7d3b1"/><path d="M29 50a21 18 0 0 1 21-17v17Z" fill="#86a862"/><path d="M50 33a21 18 0 0 1 21 17H50Z" fill="#e0934b"/><path d="M29 51h21v19c-12 0-20-7-21-19Z" fill="#d9584a"/><path d="M50 51h21c-1 12-9 19-21 19Z" fill="#fbf1da"/>',
+  drink: '<path d="M37 32h26l-4 40H41Z" fill="#f8f2ff" stroke="#b9a6d8" stroke-width="2"/><path d="M39 44h22l-2.500 26h-17Z" fill="#d98aa0"/><path d="M53 48l8-23" stroke="#6f9152" stroke-width="3" stroke-linecap="round"/>'
+};
+const FOODK = [['omelette', 'omelet|egg|scramble|frittata|bhurji'], ['quesadilla', 'quesadilla|wrap|burrito|roll|kathi|paratha'], ['taco', 'taco|nacho'], ['pizza', 'pizza'], ['burger', 'burger|sandwich|bagel|vada'], ['chilla', 'chilla|cheela|pancake|dosa|uttapam|crepe'], ['paneer', 'paneer|tofu|stir|fried rice|noodle|manchurian'], ['pasta', 'pasta|spaghetti|lasagn|mac|ramen|maggi|gnocchi'], ['toast', 'toast|bread|bruschetta'], ['salad', 'salad|greens|poke'], ['porridge', 'porridge|oat|muesli|cereal|yog|granola|chia|poha|upma'], ['drink', 'smoothie|shake|juice|lassi'], ['curry', 'curry|dal|daal|soup|stew|chole|rajma|sambar|chilli|ramen|sabzi|masala'], ['rice', 'rice|biryani|pulao|khichdi|risotto|sushi']];
+const foodKind = n => (FOODK.find(([, r]) => new RegExp(r, 'i').test(n)) || ['bowl'])[0];
+const food = (name, art) => '<svg class="food" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="46" fill="none" stroke="#e3dae8" stroke-width="1.500"/><circle cx="50" cy="50" r="34" fill="#faf6fb" stroke="#ece4ef"/>' + (FOOD[art] || FOOD[foodKind(name)]) + '</svg>';
+
+/* Frame */
+const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => [...(r || document).querySelectorAll(q)];
+const h = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const V = {}, A = {}, F = {}, DROP = {}, ui = { tab: 'meals', mWk: '', plate: '', allPlates: false };
+const phone = () => innerWidth <= 820;
+function paintSaved() { const s = Store.status, d = new Date(s.saved || 0), t = !s.ok ? 'This browser is not letting me save' : s.saved ? 'Saved ' + (iso(d) === today() ? '' : short(iso(d)) + ', ') + niceTime(pad2(d.getHours()) + ':' + pad2(d.getMinutes())) + ' on this device' : 'Nothing saved yet'; $$('.saved').forEach(e => e.textContent = t); }
+function render() { const y = scrollY; $('#view').innerHTML = V.meals(); scrollTo(0, y); paintSaved(); }
+const head = (a, b, right) => '<header class="head"><h1>' + a + (b ? ' <i>' + b + '</i>' : '') + '</h1>' + (right || '') + '</header>';
+const wkName = w => short(w) + ' to ' + short(plus(w, 6));
+let toastT = 0;
+function toast(msg, undo) {
+  clearTimeout(toastT); const box = $('#toasts');
+  box.innerHTML = '<div class="toast"><span>' + h(msg) + '</span>' + (undo ? '<button>Undo</button>' : '<span style="width:12px"></span>') + '</div>';
+  if (undo) $('button', box).onclick = () => { undo(); render(); toast('Undone'); };
+  toastT = setTimeout(() => { box.innerHTML = ''; }, undo ? 7000 : 3200);
+}
+function act(msg, fn) { const old = Store.change(fn); render(); toast(msg, Object.keys(old).length ? () => Store.revert(old) : null); }
+/* ---------- sheets ---------- */
+let back = null, sheetFn = null;
+function sheet(title, html, o) {
+  o = o || {}; const root = $('#sheets'), was = root.firstChild; if (!was) back = document.activeElement; sheetFn = o.again || null;
+  const top = was && o.keep ? $('.sheet', root).scrollTop : 0;
+  root.innerHTML = '<div class="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + h(title.replace(/<[^>]+>/g, '')) + '" tabindex="-1"><div class="top"><h2>' + title + '</h2><button class="icb" data-a="close" aria-label="Close">' + ic('x') + '</button></div>' + html + '</div></div>';
+  document.body.style.overflow = 'hidden'; if (was) { $('.veil', root).style.animation = 'none'; $('.sheet', root).style.animation = 'none'; }
+  const s = $('.sheet', root); s.scrollTop = top; const f = o.focus && $(o.focus, s); (f || s).focus({ preventScroll: true }); if (f && f.value && f.type === 'text') f.setSelectionRange(f.value.length, f.value.length); paintSaved();
+}
+function closeSheet() { const r = $('#sheets'); if (!r.firstChild) return; r.innerHTML = ''; sheetFn = null; document.body.style.overflow = ''; if (back && back.isConnected) back.focus({ preventScroll: true }); back = null; }
+A.close = () => closeSheet();
+/* ---------- one listener for clicks, forms, fields ---------- */
+let mute = 0;
+document.addEventListener('click', e => {
+  if (Date.now() < mute) { e.preventDefault(); e.stopPropagation(); return; }
+  if (e.target.classList && e.target.classList.contains('veil')) return closeSheet();
+  const b = e.target.closest('[data-a]'); if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset, b, e);
+}, true);
+document.addEventListener('submit', e => { const f = e.target.closest('[data-s]'); if (!f) return; e.preventDefault(); const o = {}; new FormData(f).forEach((v, k) => o[k] = typeof v === 'string' ? v.trim() : v); F[f.dataset.s](o, f); });
+const LIVE = {};
+document.addEventListener('input', e => { const f = LIVE[e.target.dataset.i]; if (f) f(e.target); });
+document.addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''));
+  if (e.key === 'Escape') { if (drag) endDrag(null); else if (ui.plate && !$('#sheets').firstChild) { ui.plate = ''; render(); } else closeSheet(); }
+  if (e.key === 'Tab' && $('#sheets').firstChild) { const f = $$('button,a[href],input,select,textarea', $('.sheet')).filter(x => !x.disabled && x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && (document.activeElement === a || document.activeElement === $('.sheet'))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+/* ---------- dragging: mouse at once, finger after press and hold ---------- */
+let press = null, drag = null;
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-drag]'); if (!el || e.button || e.target.closest('.tick')) return;
+  press = { el, x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType !== 'mouse' };
+  if (press.touch) press.timer = setTimeout(() => press && startDrag(press.x, press.y), 320);
+});
+function startDrag(x, y) {
+  const r = press.el.getBoundingClientRect(), g = press.el.cloneNode(true); g.className += ' ghost'; g.style.width = r.width + 'px'; g.removeAttribute('data-a'); g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; document.body.appendChild(g);
+  drag = { el: press.el, g, x0: x, y0: y, from: press.el.dataset.drag.split('|'), over: null, touch: press.touch, x, y }; press.el.style.opacity = .35; document.documentElement.classList.add('dragging'); if (drag.touch && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} edge();
+}
+function moveDrag(x, y) {
+  drag.x = x; drag.y = y; drag.g.style.translate = (x - drag.x0) + 'px ' + (y - drag.y0 - (drag.touch ? 24 : 0)) + 'px';
+  const u = document.elementFromPoint(x, y), t = u && u.closest('[data-drop]'), ok = t && DROP[drag.from[0] + '>' + t.dataset.drop.split('|')[0]] ? t : null;
+  if (ok !== drag.over) { if (drag.over) drag.over.classList.remove('over-drop'); if (ok) ok.classList.add('over-drop'); drag.over = ok; }
+}
+function edge() { if (!drag) return; const m = 90; if (drag.y < m) scrollBy(0, -9); else if (drag.y > innerHeight - m) scrollBy(0, 9); requestAnimationFrame(edge); }
+function endDrag(ok) { const d = drag; drag = null; if (!d) return; d.g.remove(); d.el.style.opacity = ''; document.documentElement.classList.remove('dragging'); if (d.over) d.over.classList.remove('over-drop'); mute = Date.now() + 350; if (ok && d.over) { const to = d.over.dataset.drop.split('|'); DROP[d.from[0] + '>' + to[0]](d.from.slice(1), to.slice(1)); } }
+const unpress = () => { if (press) clearTimeout(press.timer); press = null; };
+document.addEventListener('pointermove', e => { if (drag) return moveDrag(e.clientX, e.clientY); if (!press) return; const d = Math.hypot(e.clientX - press.x, e.clientY - press.y); if (press.touch) { if (d > 9) unpress(); } else if (d > 6) { startDrag(press.x, press.y); moveDrag(e.clientX, e.clientY); } });
+document.addEventListener('pointerup', () => { if (drag) endDrag(true); unpress(); });
+document.addEventListener('pointercancel', () => { if (drag) endDrag(false); unpress(); });
+document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', e => { if (drag || (press && press.touch)) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest('[data-drag]')) e.preventDefault(); });
+
+/* Meals */
+const btn = (a, text, cls, data) => '<button type="button" class="' + (cls || 'btn q') + '" data-a="' + a + '" ' + (data || '') + '>' + text + '</button>';
+const icb = (a, icon, label, data) => '<button type="button" class="icb" data-a="' + a + '" ' + (data || '') + ' aria-label="' + h(label) + '" title="' + h(label) + '">' + ic(icon) + '</button>';
+const tick = (a, on, label, data) => '<button type="button" class="tick ' + (on ? 'on' : '') + '" data-a="' + a + '" ' + data + ' aria-pressed="' + !!on + '" aria-label="' + h(label) + '">' + ic('check') + '</button>';
+const field = (label, name, val, type, extra) => '<label class="f">' + label + '<input type="' + (type || 'text') + '" name="' + name + '" value="' + h(val) + '" ' + (extra || '') + '></label>';
+const foot = (del, text) => '<div class="foot">' + (del || '<span></span>') + '<button class="btn">' + (text || 'Save') + '</button></div>';
+const upd = (k, id, p) => Store.patch(k, id, p);
+const recipes = () => all('recipe').sort((a, b) => (a.o || 0) - (b.o || 0));
+V.meals = () => {
+  const t = today(), w = ui.mWk = ui.mWk || weekOf(t), rs = recipes(), cut = phone() ? 6 : 14, list = ui.allPlates ? rs : rs.slice(0, cut), sel = S.recipe[ui.plate];
+  let x = '<div class="page">' + head(w === weekOf(t) ? 'What’s for' : 'Meals,', w === weekOf(t) ? 'dinner' : wkName(w), '<div class="row" style="gap:0">' + icb('mwk', 'left', 'Week before', 'data-n="-1"') + btn('mwk', w === weekOf(t) ? 'This week' : 'Back to this week', 'link', 'data-n="0"') + icb('mwk', 'right', 'Week after', 'data-n="1"') + '</div>');
+  x += '<div class="plates">' + list.map(r => '<button class="plate ' + (ui.plate === r.id ? 'on' : '') + '" data-a="plate" data-id="' + r.id + '" data-drag="plate|' + r.id + '" aria-pressed="' + (ui.plate === r.id) + '">' + food(r.name, r.art) + h(r.name) + '</button>').join('') + '<button class="plate" data-a="editdish" style="cursor:pointer"><span class="new">' + ic('plus') + '</span>New dish</button></div>' + (rs.length > cut ? btn('allplates', ui.allPlates ? 'Show fewer' : 'Show all ' + rs.length, 'link') : '');
+  if (sel) x += '<div class="hint"><span class="grow">' + h(sel.name) + ': tap every place you want it</span>' + btn('editdish', 'Edit dish', '', 'data-id="' + ui.plate + '"') + btn('plate', 'Done', '', 'data-id="' + ui.plate + '"') + '</div>';
+  x += '<div class="tools">' + btn('fillgaps', 'Fill the gaps') + btn('samelast', 'Same as last week') + btn('pasteplan', 'Paste a plan') + '</div><div class="mgrid"><span></span>' + SLOTS.map(s => '<span class="sl">' + s[1] + '</span>').join('');
+  for (let i = 0; i < 7; i++) { const q = plus(w, i); x += '<span class="dl ' + (q === t ? 'now' : '') + '">' + D3[i] + '<b>' + day(q).getDate() + '</b></span>' + SLOTS.map(([k, n]) => { const r = mealAt(q, k); return '<button class="slot ' + (r ? '' : 'none') + '" data-a="slot" data-date="' + q + '" data-k="' + k + '" data-drop="slot|' + q + '|' + k + '"' + (r ? ' data-drag="meal|' + q + '|' + k + '"' : '') + ' aria-label="' + h(nice(q) + ' ' + n + ': ' + (r ? r.name : 'empty')) + '">' + (r ? food(r.name, r.art) + '<span>' + h(r.name) + '</span>' : ic('plus')) + '</button>'; }).join(''); }
+  x += '</div>'; const sh = shopping(w), tk = S.shop[w] || {}, ex = all('shopx').filter(e => !e.done || e.wk === w).sort((a, b) => a.id.localeCompare(b.id)), row = (on, name, q, a, del) => '<div class="item ' + (on ? 'done' : '') + '">' + tick(a[0], on, name, a[1]) + '<span class="t">' + h(name) + '</span><span class="muted sm num">' + h(q) + '</span>' + (del || '') + '</div>';
+  x += '<section class="section"><div class="head"><h2>The shopping <i>list</i></h2><p class="muted sm">' + (sh.length + ex.length ? (sh.filter(s => !tk[s.k]).length + ex.filter(e => !e.done).length) + ' left to get' : '') + '</p></div><div class="card"><div class="shop">' + (sh.concat().sort((a, b) => !!tk[a.k] - !!tk[b.k]).map(s => row(tk[s.k], s.name, s.qty, ['shop', 'data-k="' + h(s.k) + '"'])).join('') + ex.map(e => row(e.done, e.name, '', ['shopx', 'data-id="' + e.id + '"'], icb('delshopx', 'x', 'Remove ' + e.name, 'data-id="' + e.id + '"'))).join('') || '<p class="empty">Plan a meal and its ingredients appear here.</p>') + '</div><form data-s="shopx" class="row" style="margin-top:16px"><input type="text" name="n" placeholder="Add something else" aria-label="Add something else" autocomplete="off"><button class="btn">Add</button></form></div></section>';
+  return x + '<footer class="end"><span class="saved"></span>' + btn('move', 'Use on another device', 'link') + '</footer></div>';
+};
+A.mwk = d => { ui.mWk = +d.n ? plus(ui.mWk, 7 * d.n) : weekOf(today()); render(); };
+A.allplates = () => { ui.allPlates = !ui.allPlates; render(); };
+A.plate = d => { ui.plate = ui.plate === d.id ? '' : d.id; render(); };
+const setMeal = (q, k, id, msg) => { const was = mealAt(q, k), r = S.recipe[id]; if (was && was.id === id) return act(r.name + ' removed', () => Store.del('meal', mealKey(q, k))); act(r.name + ', ' + relDay(q) + ' ' + SLOTS.find(s => s[0] === k)[1].toLowerCase(), () => Store.put('meal', mealKey(q, k), { r: id })); };
+A.slot = d => {
+  if (ui.plate && ui.tab === 'meals') return setMeal(d.date, d.k, ui.plate);
+  const r = mealAt(d.date, d.k), n = SLOTS.find(s => s[0] === d.k)[1], a = 'data-date="' + d.date + '" data-k="' + d.k + '"';
+  sheet(relDay(d.date) + ', <i>' + n.toLowerCase() + '</i>', (r ? '<div class="row" style="margin-bottom:16px"><span style="width:86px">' + food(r.name, r.art) + '</span><div class="grow"><h3>' + h(r.name) + '</h3><p class="muted sm">' + h((r.ing || []).join(', ')) + '</p></div></div><div class="chips" style="margin-bottom:20px">' + btn('editdish', 'Edit dish', 'chip', 'data-id="' + r.id + '"') + btn('clearslot', 'Remove', 'chip', a) + '</div><p class="lbl">Or change it to</p>' : '') + '<form data-s="slot" class="row"><input type="hidden" name="date" value="' + d.date + '"><input type="hidden" name="k" value="' + d.k + '"><input type="text" name="n" placeholder="Type a new dish" autocomplete="off" aria-label="Type a new dish"><button class="btn">Add</button></form><div style="margin-top:10px">' + recipes().map(c => '<button class="opt" data-a="choose" data-id="' + c.id + '" ' + a + '><span class="row"><span style="width:44px;height:44px">' + food(c.name, c.art) + '</span>' + h(c.name) + '</span></button>').join('') + '</div>');
+};
+A.choose = d => { closeSheet(); if ((mealAt(d.date, d.k) || {}).id !== d.id) setMeal(d.date, d.k, d.id); };
+F.slot = o => { if (!o.n) return; closeSheet(); const g = o.n.match(/^(.*?)\s*\((.+)\)\s*$/); act(cap(g ? g[1] : o.n) + ' added', () => Store.put('meal', mealKey(o.date, o.k), { r: recipeFor(g ? g[1] : o.n, g ? splitIng(g[2]) : []) })); };
+A.clearslot = d => { closeSheet(); act('Meal removed', () => Store.del('meal', mealKey(d.date, d.k))); };
+DROP['plate>slot'] = ([id], [q, k]) => { if ((mealAt(q, k) || {}).id !== id) setMeal(q, k, id); };
+DROP['meal>slot'] = ([q, k], [q2, k2]) => { if (q === q2 && k === k2) return; const a = S.meal[mealKey(q, k)], b = S.meal[mealKey(q2, k2)]; act(b ? 'Swapped' : 'Moved to ' + relDay(q2), () => { Store.put('meal', mealKey(q2, k2), a); if (b) Store.put('meal', mealKey(q, k), b); else Store.del('meal', mealKey(q, k)); }); };
+A.fillgaps = () => {
+  const rs = recipes(), w = ui.mWk, used = {}, put = []; if (!rs.length) return toast('Add a dish first'); const BF = ['omelette', 'toast', 'chilla', 'porridge', 'drink'];
+  const grid = {}; for (let i = 0; i < 7; i++) SLOTS.forEach(([k]) => { const m = mealAt(plus(w, i), k); if (m) { grid[i + k] = m.id; used[m.id] = (used[m.id] || 0) + 1; } });
+  for (let i = 0; i < 7; i++) SLOTS.forEach(([k]) => { if (grid[i + k]) return; const dayIds = SLOTS.map(s => grid[i + s[0]]); const c = rs.filter(r => !dayIds.includes(r.id)).map((r, j) => { const bf = BF.includes(r.art || foodKind(r.name)); return [r, (used[r.id] || 0) + (k === 'b' ? (bf ? 0 : 3) : bf ? 1.2 : 0) + ((j + i) % 3) * .1]; }).sort((a, b) => a[1] - b[1])[0]; if (!c) return; grid[i + k] = c[0].id; used[c[0].id] = (used[c[0].id] || 0) + 1; put.push([plus(w, i), k, c[0].id]); });
+  if (!put.length) return toast(Object.keys(grid).length === 21 ? 'The week is already full' : 'Add more dishes to fill the rest without repeating'); act(plural(put.length, 'meal') + ' filled in', () => put.forEach(([q, k, id]) => Store.put('meal', mealKey(q, k), { r: id })));
+};
+A.samelast = () => { const w = ui.mWk, put = []; for (let i = 0; i < 7; i++) SLOTS.forEach(([k]) => { const m = mealAt(plus(w, i - 7), k); if (m) put.push([plus(w, i), k, m.id]); }); if (!put.length) return toast('The week before has no meals yet'); act(plural(put.length, 'meal') + ' copied', () => put.forEach(([q, k, id]) => Store.put('meal', mealKey(q, k), { r: id }))); };
+A.pasteplan = () => sheet('Paste a <i>plan</i>', '<form data-s="paste"><textarea name="t" id="pt" rows="8" data-i="paste" aria-label="Your meal plan" placeholder="Mon: porridge (oats, milk) | tuna salad (tuna, beans) | pasta (pasta, tomatoes)&#10;Tue dinner: tacos&#10;Every day breakfast: porridge"></textarea><div class="pv" id="ppv" aria-live="polite"><span class="muted">One line a day, or a copied table. It goes into the week of ' + short(ui.mWk) + '.</span></div>' + foot('', 'Save meals') + '</form>', { focus: '#pt' });
+LIVE.paste = t => { const m = parsePlan(t.value, ui.mWk); $('#ppv').innerHTML = m.length ? '<b>' + plural(m.length, 'meal') + ' found</b><div class="pre sm muted">' + m.sort((a, b) => (a.d + 'bld'.indexOf(a.s)).localeCompare(b.d + 'bld'.indexOf(b.s))).map(x => D3[dow(x.d)] + ' ' + SLOTS.find(s => s[0] === x.s)[1].toLowerCase() + ': ' + h(x.name) + (x.ing.length ? ' (' + h(x.ing.join(', ')) + ')' : '')).join('<br>') + '</div>' : '<span class="muted">' + (t.value.trim() ? 'No meals found yet. Start each line with a day, such as “Mon:”.' : 'One line a day, or a copied table.') + '</span>'; };
+F.paste = o => { const m = parsePlan(o.t, ui.mWk); if (!m.length) return toast('No meals found yet'); closeSheet(); act(plural(m.length, 'meal') + ' saved', () => m.forEach(x => Store.put('meal', mealKey(x.d, x.s), { r: recipeFor(x.name, x.ing) }))); };
+A.editdish = d => { const r = d.id ? S.recipe[d.id] : { name: '', ing: [] }; sheet(d.id ? 'Edit <i>dish</i>' : 'New <i>dish</i>', '<form data-s="dish" class="stack"><input type="hidden" name="id" value="' + (d.id || '') + '"><input type="hidden" name="art" value="' + (r.art || '') + '">' + field('Name', 'name', r.name, 'text', 'required') + '<label class="f">Ingredients, separated by commas<textarea name="ing" rows="3" placeholder="2 eggs, bread, 200 g rice">' + h((r.ing || []).join(', ')) + '</textarea></label><p class="lbl">Drawing</p><div class="chips">' + Object.keys(FOOD).map(k => '<button type="button" data-a="dishart" data-k="' + k + '" aria-label="' + k + '" aria-pressed="' + ((r.art || (d.id ? foodKind(r.name) : '')) === k) + '" style="width:54px;height:54px;border-radius:50%;' + ((r.art || (d.id ? foodKind(r.name) : '')) === k ? 'outline:2px solid var(--accent);outline-offset:2px' : '') + '">' + food('', k) + '</button>').join('') + '</div>' + foot(d.id ? btn('deldish', 'Delete', 'btn danger', 'data-id="' + d.id + '"') : '') + '</form>', { focus: d.id ? '' : '[name=name]' }); };
+A.dishart = (d, b) => { b.form.art.value = d.k; $$('[data-a=dishart]').forEach(x => { x.style.outline = x === b ? '2px solid var(--accent)' : ''; x.style.outlineOffset = '2px'; x.setAttribute('aria-pressed', x === b); }); };
+F.dish = o => { if (!o.name) return; closeSheet(); act(cap(o.name) + ' saved', () => { const id = o.id || findRecipe(o.name) || Store.uid(); Store.put('recipe', id, Object.assign({ o: Date.now() }, S.recipe[id], { name: cap(o.name), ing: splitIng(o.ing.replace(/\n/g, ',')), art: o.art })); }); };
+A.deldish = d => { closeSheet(); ui.plate = ''; act('Dish deleted, and taken out of the week', () => { Store.del('recipe', d.id); for (const k in S.meal) if (S.meal[k].r === d.id) Store.del('meal', k); }); };
+A.shop = d => { const w = ui.mWk, k = Object.assign({}, S.shop[w]); if (k[d.k]) delete k[d.k]; else k[d.k] = 1; act(k[d.k] ? 'In the basket' : 'Back on the list', () => Store.put('shop', w, k)); };
+A.shopx = d => { const e = S.shopx[d.id]; act(e.done ? 'Back on the list' : 'In the basket', () => upd('shopx', d.id, { done: !e.done, wk: ui.mWk })); };
+A.delshopx = d => act('Removed', () => Store.del('shopx', d.id));
+F.shopx = o => { if (!o.n) return; act('On the list', () => splitIng(o.n).forEach(n => Store.put('shopx', Store.uid(), { name: cap(n) }))); const i = $('[data-s=shopx] input'); if (i && !phone()) i.focus({ preventScroll: true }); };
+
+/* The same plan on another device: copy it here, paste it there */
+A.move = () => sheet('Use on another <i>device</i>', '<p class="muted">Your plan is saved in this browser. To have it somewhere else too, copy it here, open this widget there and paste it in.</p><p class="lbl" style="margin-top:18px">1. Copy from this device</p><textarea id="out" rows="3" readonly aria-label="Your plan as text">' + h(JSON.stringify({ meals: 1, data: S })) + '</textarea><p style="margin-top:10px">' + btn('copyout', 'Copy', 'btn') + '</p><form data-s="movein" style="margin-top:22px"><p class="lbl">2. Paste on the other device</p><textarea name="t" rows="3" aria-label="Paste a copied plan"></textarea>' + foot('', 'Bring it in') + '</form>');
+A.copyout = async () => { const t = $('#out'); t.focus(); t.select(); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (x) {} } toast(ok ? 'Copied' : 'The text is selected. Press Ctrl or Cmd and C'); };
+F.movein = o => {
+  let d = null; try { d = JSON.parse(o.t).data; } catch (e) {}
+  if (!d || typeof d.recipe !== 'object' || typeof d.meal !== 'object') return toast('That does not look like a copied plan');
+  closeSheet(); ui.plate = ''; act('Your plan is here', () => Store.KINDS.forEach(k => { const inc = d[k] || {}; for (const id in S[k]) if (!(id in inc)) Store.del(k, id); for (const id in inc) if (inc[id] && typeof inc[id] === 'object') Store.put(k, id, inc[id]); }));
+};
+
+/* A few dishes to start with, only the first time */
+if (Store.first) [['Omelette Bread', 'eggs, bread', 'omelette'], ['Cottage Cheese Toast', 'corn, capsicum, onion, mozzarella, bread, cottage cheese', 'toast'], ['Quesadilla', 'cottage cheese, onion, mozzarella, protein tortilla, rajma or channa', 'quesadilla'], ['Besan Chilla', 'onion, chickpea flour, yoghurt', 'chilla'], ['Paneer Chilli Rice', 'paneer, corn flour, rice, garlic, corn, capsicum, soy sauce, spring onion, cabbage, vinegar, red chilli', 'paneer']].forEach(([name, ing, art], i) => Store.put('recipe', 'r' + (i + 1), { name, ing: splitIng(ing), art, o: i + 1 }));
+
+render();
+let shown = today(), wide = phone();
+setInterval(() => { if (shown !== today()) { if (ui.mWk === weekOf(shown)) ui.mWk = ''; shown = today(); if (!$('#sheets').firstChild) render(); } }, 60000);
+addEventListener('resize', () => { if (wide !== phone()) { wide = phone(); if (!$('#sheets').firstChild) render(); } });
+</script>
+</body>
+</html>
