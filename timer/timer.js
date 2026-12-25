@@ -158,7 +158,7 @@
     // Sit just below and beside the cursor, so buttons stay readable.
     if (cursor) return { x: cursor.x + radius * 1.1, y: cursor.y + radius * 1.2, radius };
     const cat = $('cat').getBoundingClientRect();
-    return { x: cat.left + cat.width / 2, y: cat.top + cat.width * ((state.mode === 'short' ? 53 : 64) / 332) - radius, radius };
+    return { x: cat.left + cat.width / 2, y: cat.top + cat.width * (64 / 332) - radius, radius };
   }
 
   function drawYarn(radius) {
@@ -240,14 +240,13 @@
       el.classList.toggle('on', i < state.goal);
       el.setAttribute('aria-pressed', String(i + 1 === state.goal));
     });
-    $('today-word').textContent = state.done >= state.goal ? 'all done' : 'today’s';
+    $('today-word').textContent = state.done >= state.goal ? 'all done today' : 'today’s sparkles';
     const count = `${state.done} of ${state.goal} deep work ${state.goal === 1 ? 'block' : 'blocks'} done today`;
-    $('count').textContent = count;
+    $('caption').textContent = state.done > state.goal ? `${state.done} blocks done` : `${state.done} of ${state.goal} blocks done`;
     $('sparkles').title = `${count}. Tap to choose how many`;
     $('sparkles').setAttribute('aria-label', $('sparkles').title);
     shown = '';
     renderTime();
-    if (ball) chase(); // her head sits lower when she meditates
   }
 
   // ---------- Wiring ----------
@@ -263,7 +262,9 @@
 
   function pick(open) {
     $('picker').hidden = !open;
-    $('sparkles').hidden = $('today-word').hidden = open;
+    $('sparkles').hidden = open;
+    if (open) $('caption').textContent = 'How many blocks today?';
+    else render();
     (open ? $('picker').children[state.goal - 1] : $('sparkles')).focus();
   }
   $('sparkles').addEventListener('click', () => pick(true));

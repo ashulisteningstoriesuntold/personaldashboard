@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Pinyon+Script&family=Montserrat:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-mode="focus">
 <main class="card">
@@ -35,19 +35,25 @@
   </div>
 
   <div class="cat-side">
-    <div class="today" id="today">
-      <span class="script" id="today-word" aria-hidden="true">today’s</span>
-      <button type="button" class="sparkles" id="sparkles"></button>
-      <span class="picker" id="picker" role="group" aria-label="How many deep work blocks today?" hidden></span>
-      <span class="sr-only" id="count"></span>
+    <div class="today">
+      <span class="script" id="today-word"></span>
       <button type="button" class="bell" id="sound" aria-label="Chime at the end">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C8.500 3 6.500 5.500 6.500 9C6.500 14 4.500 15 4.500 17H19.500C19.500 15 17.500 14 17.500 9C17.500 5.500 15.500 3 12 3ZM10 20H14"/><path class="slash" d="M4 4L20 21"/></svg>
       </button>
     </div>
 
+    <div class="marks">
+      <button type="button" class="sparkles" id="sparkles"></button>
+      <span class="picker" id="picker" role="group" aria-label="How many deep work blocks today?" hidden></span>
+      <span class="caption" id="caption"></span>
+    </div>
+
     <div class="cat-box" aria-hidden="true">
       <svg class="cat" id="cat" viewBox="34 0 332 230">
-        <g class="big-cat">
+        <g class="calm">
+          <circle class="aura" cx="200" cy="140" r="184" fill="#FFFFFF" opacity=".3"/>
+          <circle class="aura" cx="200" cy="140" r="152" fill="#FFFFFF" opacity=".4"/>
+        </g>
         <path d="M60 230C50 150 62 100 78 14C82 4 92 4 100 12L158 66C186 60 214 60 242 66L300 12C308 4 318 4 322 14C338 100 350 150 340 230Z" fill="#C3AEEE"/>
         <path d="M92 44L134 78C112 88 98 102 88 120ZM308 44L266 78C288 88 302 102 312 120Z" fill="#E9DDF8"/>
         <path d="M200 66L200 104M176 68L180 98M224 68L220 98" stroke="#62439A" stroke-width="9" stroke-linecap="round"/>
@@ -75,31 +81,13 @@
         <path class="eyes-closed" d="M122 146C130 162 162 162 170 146M230 146C238 162 270 162 278 146" fill="none" stroke="#1F1236" stroke-width="7" stroke-linecap="round"/>
         <path d="M188 178H212L200 191Z" fill="#62439A"/>
         <path d="M200 191C198 206 180 208 174 198M200 191C202 206 220 208 226 198M40 170L104 178M36 200L104 194M360 170L296 178M364 200L296 194" fill="none" stroke="#62439A" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <!-- The Breather cat, sitting on her cushion -->
-        <g class="zen" transform="translate(200 230) scale(.9) translate(-200 -236)">
-          <circle class="aura" cx="200" cy="128" r="108" fill="#FFFFFF" opacity=".3"/>
-          <circle class="aura" cx="200" cy="128" r="84" fill="#FFFFFF" opacity=".4"/>
-          <ellipse cx="200" cy="221" rx="122" ry="17" fill="#8F72C8"/>
-          <ellipse cx="200" cy="216" rx="112" ry="12" fill="#A78FDC"/>
-          <path d="M250 196C306 204 318 160 290 152" fill="none" stroke="#A78FDC" stroke-width="14" stroke-linecap="round"/>
-          <path d="M170 112C152 138 146 176 150 208H250C254 176 248 138 230 112Z" fill="#C3AEEE"/>
-          <ellipse cx="200" cy="158" rx="24" ry="30" fill="#E9DDF8"/>
-          <g id="leg">
-            <path d="M156 174C124 172 98 186 98 202C98 216 122 219 150 219H200V200C186 196 172 186 156 174Z" fill="#B9A2E8"/>
-            <ellipse cx="177" cy="207" rx="17" ry="11" fill="#E9DDF8"/>
-            <path d="M174 209a5 3.500 0 1 0 10 0a5 3.500 0 1 0 -10 0M168 204a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M175 201a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M182 202a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" fill="#8F72C8"/>
-            <path d="M163 134C142 146 128 164 122 182" fill="none" stroke="#A78FDC" stroke-width="15" stroke-linecap="round"/>
-            <ellipse cx="120" cy="185" rx="12" ry="9" fill="#E9DDF8"/>
-          </g>
-          <use href="#leg" transform="matrix(-1 0 0 1 400 0)"/>
-          <path d="M144 84L148 20Q150 10 160 17L190 44H210L240 17Q250 10 252 20L256 84Z" fill="#C3AEEE"/>
-          <path d="M155 58L158 30L178 46ZM245 58L242 30L222 46Z" fill="#E9DDF8"/>
-          <ellipse cx="200" cy="84" rx="60" ry="46" fill="#C3AEEE"/>
-          <path d="M200 44V62M186 46L188 59M214 46L212 59" stroke="#62439A" stroke-width="6" stroke-linecap="round"/>
-          <path d="M162 84Q174 95 186 84M214 84Q226 95 238 84" fill="none" stroke="#1F1236" stroke-width="5" stroke-linecap="round"/>
-          <path d="M194 98H206L200 105Z" fill="#62439A"/>
-          <path d="M200 105Q194 114 186 108M200 105Q206 114 214 108M152 96L126 93M154 106L130 111M248 96L274 93M246 106L270 111" fill="none" stroke="#62439A" stroke-width="3.500" stroke-linecap="round"/>
+        <!-- Breather: lashes, rosy cheeks and a little lotus on her forehead -->
+        <g class="calm">
+          <path d="M126 154L117 162M146 160V171M166 154L175 162M234 154L225 162M254 160V171M274 154L283 162" stroke="#1F1236" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="116" cy="184" rx="15" ry="9" fill="#8F72C8" opacity=".4"/>
+          <ellipse cx="284" cy="184" rx="15" ry="9" fill="#8F72C8" opacity=".4"/>
+          <path d="M200 142C176 142 174 128 176 122C186 122 194 130 200 142C206 130 214 122 224 122C226 128 224 142 200 142Z" fill="#E9DDF8"/>
+          <path d="M200 142C188 132 190 120 200 111C210 120 212 132 200 142Z" fill="#FFFFFF"/>
         </g>
       </svg>
       <div class="snores"><span>z</span><span>z</span><span>z</span></div>
@@ -111,6 +99,6 @@
     <circle cx="24" cy="24" r="22"/>
     <path d="M6 17C18 10 32 12 43 21M3 26C16 18 31 20 43 31M8 38C16 27 29 27 38 39M17 4C10 16 12 32 21 45M29 3C22 14 24 32 33 43"/>
   </svg>
-<script src="timer.js"></script>
+<script src="timer.js?v=3"></script>
 </body>
 </html>

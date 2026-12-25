@@ -126,6 +126,8 @@ input.clock { padding: 0; border: 0; background: var(--pill); text-align: center
 
 .today { display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); padding-top: calc(12 * var(--u)); }
 .today .script { font: 400 calc(25 * var(--u))/1 var(--script); color: var(--fancy); }
+.marks { display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--u)); min-height: calc(30 * var(--u)); }
+.caption { font-size: max(9px, calc(11 * var(--u))); white-space: nowrap; }
 .sparkles, .picker { display: flex; gap: calc(3 * var(--u)); }
 .sparkles { padding: calc(4 * var(--u)); border-radius: 99px; }
 .sparkles:hover { background: var(--pill); }
@@ -155,16 +157,15 @@ input.clock { padding: 0; border: 0; background: var(--pill); text-align: center
 .lids { transform: translateY(-40px); transition: transform .5s; }
 body[data-running] .lids { transform: translateY(-11px); }
 body:not([data-mode="focus"]) .glasses { display: none; }
-/* Asleep on breaks, but she peeks if you touch her */
-body:not([data-mode="focus"]) .cat:not(:hover) .eyes-closed { display: inline; }
-body:not([data-mode="focus"]) .cat:not(:hover) .eyes-open { display: none; }
+/* Eyes closed on breaks; only the napping cat peeks if you touch her */
+body[data-mode="short"] .eyes-closed, body[data-mode="long"] .cat:not(:hover) .eyes-closed { display: inline; }
+body[data-mode="short"] .eyes-open, body[data-mode="long"] .cat:not(:hover) .eyes-open { display: none; }
 
-/* Breather: she meditates, and her glow grows and shrinks at a calm breathing pace */
-.zen { display: none; }
-body[data-mode="short"] .zen { display: inline; }
-body[data-mode="short"] .big-cat { display: none; }
+/* Breather: she keeps her eyes closed, and her glow grows and shrinks at a calm breathing pace */
+.calm { display: none; }
+body[data-mode="short"] .calm { display: inline; }
 .cat { overflow: visible; }
-.aura { transform-origin: 200px 128px; animation: breathe 9s infinite ease-in-out; }
+.aura { transform-origin: 200px 140px; animation: breathe 9s infinite ease-in-out; }
 @keyframes breathe { 0%, 100% { transform: scale(0.82); } 45%, 55% { transform: scale(1.04); } }
 
 .snores { display: none; position: absolute; left: 104%; top: 40%; color: var(--violet); font: 400 calc(26 * var(--u))/1 var(--serif); }
@@ -187,6 +188,7 @@ body[data-mode="long"] .snores { display: block; }
   .controls-side { flex: none; width: calc(286 * var(--u)); padding-bottom: calc(16 * var(--u)); }
   .cat-side { flex: 1; display: flex; flex-direction: column; min-width: 0; padding-right: calc(14 * var(--u)); }
   .today { padding-top: calc(18 * var(--u)); }
+  .marks { flex-direction: column; gap: calc(2 * var(--u)); }
   .cat-box { width: calc(186 * var(--u)); margin-top: auto; }
   .snores { left: 84%; top: -8%; }
 }
